@@ -68,7 +68,7 @@ EOT
         v.content_config_permissions == null || alltrue([for item in v.content_config_permissions : (item.access == null || (alltrue([for x in item.access : contains(["Read", "ReadAcp", "WriteAcp", "FullControl"], x)])))])
       )
     ])
-    error_message = "must be one of: Read, ReadAcp, WriteAcp, FullControl"
+    error_message = "must be one of: \"Read\", \"ReadAcp\", \"WriteAcp\", \"FullControl\""
   }
   validation {
     condition = alltrue([
@@ -76,7 +76,7 @@ EOT
         v.content_config_permissions == null || alltrue([for item in v.content_config_permissions : (item.grantee_type == null || (contains(["Canonical", "Email", "Group"], item.grantee_type)))])
       )
     ])
-    error_message = "must be one of: Canonical, Email, Group"
+    error_message = "must be one of: \"Canonical\", \"Email\", \"Group\""
   }
   validation {
     condition = alltrue([
@@ -84,7 +84,7 @@ EOT
         v.thumbnail_config_permissions == null || alltrue([for item in v.thumbnail_config_permissions : (item.access == null || (alltrue([for x in item.access : contains(["Read", "ReadAcp", "WriteAcp", "FullControl"], x)])))])
       )
     ])
-    error_message = "must be one of: Read, ReadAcp, WriteAcp, FullControl"
+    error_message = "must be one of: \"Read\", \"ReadAcp\", \"WriteAcp\", \"FullControl\""
   }
   validation {
     condition = alltrue([
@@ -92,7 +92,7 @@ EOT
         v.thumbnail_config_permissions == null || alltrue([for item in v.thumbnail_config_permissions : (item.grantee_type == null || (contains(["Canonical", "Email", "Group"], item.grantee_type)))])
       )
     ])
-    error_message = "must be one of: Canonical, Email, Group"
+    error_message = "must be one of: \"Canonical\", \"Email\", \"Group\""
   }
   # Note: 9 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
